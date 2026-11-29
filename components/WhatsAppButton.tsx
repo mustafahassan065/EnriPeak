@@ -1,7 +1,7 @@
 import { MessageCircle } from "lucide-react";
 
 // TODO: replace with your real WhatsApp number (country code, digits only)
-const WHATSAPP_NUMBER = "923000000000";
+const WHATSAPP_NUMBER = "+447501809817";
 
 export default function WhatsAppButton() {
   return (

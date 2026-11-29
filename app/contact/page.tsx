@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 // ✏️ apni real details yahan likho (jo nahi chahiye woh line delete kar do)
 const DETAILS = [
   { icon: Mail, label: "Email", value: "info@enripeak.com", href: "mailto:info@enripeak.com" },
-  { icon: Phone, label: "Phone / WhatsApp", value: "+92 300 0000000", href: "https://wa.me/923000000000" },
-  { icon: MapPin, label: "Location", value: "Your City, Pakistan · Serving clients worldwide" },
-  { icon: Clock, label: "Working hours", value: "Mon – Sat, 10:00 AM – 7:00 PM (PKT)" },
+  { icon: Phone, label: "Phone / WhatsApp", value: "+44 7501 809817", href: "https://wa.me/+447501809817" },
+  { icon: MapPin, label: "Location", value: "Based in UK· Serving clients worldwide" },
+  
 ];
 
 // ✏️ apne profile links

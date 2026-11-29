@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, BadgeCheck, Briefcase, CircleHelp, Globe, Info, Mail, Route, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, BadgeCheck, Briefcase, CircleHelp, Globe, Info, Mail, Phone, Route, type LucideIcon } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import Reveal from "./ui/Reveal";
 import { WEB_SERVICES, AI_SERVICES } from "@/lib/data";
@@ -48,6 +48,7 @@ const SOCIALS = [
   },
 ];
 const EMAIL = "info@enripeak.com";
+const PHONE = "+44 7501 809817";
 
 function Social({ label, href, vb, d }: { label: string; href: string; vb: string; d: string }) {
   return (
@@ -156,8 +157,11 @@ export default function Footer() {
           <a href={`mailto:${EMAIL}`} className="flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-brand-cyan">
             <Mail size={16} className="text-brand-cyan" /> {EMAIL}
           </a>
+          <a href={`tel:${PHONE.replace(/\s+/g, "")}`} className="mt-3 flex items-center gap-2 text-sm text-white/80 transition-colors hover:text-brand-cyan">
+            <Phone size={16} className="text-brand-cyan" /> {PHONE}
+          </a>
           <p className="mt-3 flex items-start gap-2 text-sm text-white/55">
-            <Globe size={16} className="mt-0.5 shrink-0 text-brand-cyan" /> Remote-first, working with clients worldwide.
+            <Globe size={16} className="mt-0.5 shrink-0 text-brand-cyan" /> Based in UK, working with clients worldwide.
           </p>
           <DiscoveryButton className="btn-amber mt-6 !px-5 !py-2.5 text-sm">Book a Call <ArrowUpRight size={16} /></DiscoveryButton>
         </div>
