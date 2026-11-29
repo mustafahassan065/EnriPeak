@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, ArrowRight, Gauge as GaugeIcon, Smartphone, Search, MousePointerClick } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Gauge as GaugeIcon, Smartphone, Search, MousePointerClick, ChevronDown } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import DiscoveryButton from "@/components/DiscoveryButton";
 import Navbar from "@/components/Navbar";
@@ -14,17 +14,50 @@ import Footer from "@/components/Footer";
    ============================================================ */
 
 const CHALLENGE = [
-  { t: "Outdated design", d: "The site looks like it belongs to a different decade — and visitors judge it in seconds." },
+  { t: "Outdated design", d: "The site looks like it belongs to a different decade, and visitors judge it in seconds." },
   { t: "Poor mobile experience", d: "Most traffic is on a phone, but the layout, tap targets and checkout were built for desktop." },
-  { t: "Slow loading", d: "Heavy images and scripts push load times past the point where people wait." },
+  { t: "Slow loading", d: "Heavy images and scripts push load times past the point where people wait, and slow pages can hold back search visibility too." },
 ];
 
 const FEATURES = [
-  { icon: MousePointerClick, t: "UX redesign", d: "Clearer navigation, hierarchy and calls to action, tested against real user journeys." },
+  { icon: MousePointerClick, t: "UX redesign", d: "Clearer navigation, hierarchy and calls to action, shaped around how visitors actually use the site." },
   { icon: Smartphone, t: "Responsive development", d: "A layout that works at every breakpoint, with mobile treated as the primary experience." },
-  { icon: GaugeIcon, t: "Performance optimization", d: "Smaller payloads, smarter loading and measurable Core Web Vitals improvements." },
-  { icon: Search, t: "SEO foundations", d: "Clean structure, metadata and crawlability so the redesign also helps discoverability." },
+  { icon: GaugeIcon, t: "Performance optimisation", d: "Smaller payloads, smarter loading and Core Web Vitals improvements you can measure." },
+  { icon: Search, t: "SEO foundations", d: "Clean structure, metadata and redirects handled properly, so a redesign protects and supports discoverability." },
 ];
+
+const FAQS = [
+  { q: "When should I redesign my website?", a: "Common signs are a dated look, poor performance on mobile, slow loading, falling enquiries or a site that is hard to update. A short review of your current site usually shows whether a full redesign, targeted improvements or a mix of both makes sense." },
+  { q: "Will a redesign hurt my SEO?", a: "It can if it’s done carelessly; changed URLs, missing redirects and lost content are the usual causes. We plan the structure, metadata and redirects up front so existing visibility is protected, and the new build gives you a stronger technical base. Nobody can guarantee rankings, but a careful migration reduces the risk." },
+  { q: "What are Core Web Vitals?", a: "Core Web Vitals are Google’s measures of real-world page experience: how quickly the main content loads, how soon the page responds to input and how stable the layout is while loading. We improve images, scripts and loading behaviour, and measure before and after." },
+  { q: "How much does a website redesign cost?", a: "Cost depends on scope. The main factors are the number and type of pages, how custom the design and functionality are, content and migration work, integrations, performance and SEO requirements, and the content management setup. After a discovery call we can recommend the right level of work and give you a clear estimate." },
+  { q: "How long does a website redesign take?", a: "It depends on the size of the site, how ready your content is and how quickly feedback and approvals come back. We agree a timeline once the scope is defined rather than quoting a date before we understand what you need." },
+  { q: "Can you improve my site’s speed without a full redesign?", a: "Often, yes. If the design still works, targeted optimisation of images, scripts, caching and hosting configuration can make a noticeable difference. We’ll recommend the lighter option when it is enough." },
+  { q: "Do you work with WordPress, Shopify and custom sites?", a: "Yes. We can improve a site on its existing platform or rebuild it on a modern stack such as Next.js, depending on what suits your goals. We’ll recommend the option that fits your business rather than pushing one approach." },
+];
+
+const SERVICE_NAME = "Website Redesign & Performance Optimisation";
+const SERVICE_TYPE = "Website redesign and performance optimisation";
+const SERVICE_KEYWORDS = "website redesign services UK, website performance optimisation, Core Web Vitals optimisation, website speed optimisation UK, responsive website redesign, mobile-first web design";
+const SERVICE_DESC = "Website redesign and performance optimisation for UK businesses: modern, mobile-first design, faster load times and a stronger technical SEO foundation.";
+
+const LD = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: SERVICE_NAME,
+    serviceType: SERVICE_TYPE,
+    description: SERVICE_DESC,
+    keywords: SERVICE_KEYWORDS,
+    provider: { "@type": "Organization", name: "EnriPeak", url: "https://www.enripeak.com" },
+    areaServed: { "@type": "Country", name: "United Kingdom" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+]).replace(/</g, "\\u003c");
 
 const TECHNOLOGIES = [
   { name: "HTML5", icon: "html5", color: "E34F26" },
@@ -388,6 +421,7 @@ export default function WebsiteRedesignPage() {
     <>
       <Navbar />
       <div ref={root} className="overflow-hidden">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: LD }} />
         <SceneDefs />
         <section className="relative px-6 pb-20 pt-32 md:pt-40">
           <div className="pointer-events-none absolute left-1/2 top-24 -z-10 h-[420px] w-[700px] -translate-x-1/2 rounded-full bg-brand-cyan/[.07] blur-[140px]" />
@@ -395,13 +429,13 @@ export default function WebsiteRedesignPage() {
             <div>
               <p className="eyebrow">Web Development · 04</p>
               <h1 className="mt-4 font-heading text-[clamp(2.4rem,5.5vw,4.4rem)] font-extrabold leading-[1.04] tracking-tight">
-                Website redesign &amp; <span className="font-serif font-normal italic text-gradient">performance optimization</span> that earns the click.
+                Website redesign &amp; <span className="font-serif font-normal italic text-gradient">performance optimisation</span> that turns visitors into customers.
               </h1>
               <p className="mt-6 max-w-lg text-lg text-white/60">
-                A modern, responsive experience built for mobile-first visitors — with the speed and Core Web Vitals that keep them there.
+                EnriPeak redesigns and rebuilds websites for UK businesses: a modern, mobile-first experience with the speed and Core Web Vitals that keep visitors on the page and moving towards an enquiry.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="/#contact" className="btn-amber inline-flex items-center gap-2">Book a discovery call <ArrowUpRight size={18} /></Link>
+                <Link href="/#contact" className="btn-amber inline-flex items-center gap-2">Book a Free Discovery Call <ArrowUpRight size={18} /></Link>
                 <Link href="#case-study" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">See the case study <ArrowRight size={16} /></Link>
               </div>
             </div>
@@ -457,6 +491,7 @@ export default function WebsiteRedesignPage() {
             <div className="reveal-sec">
               <p className="eyebrow">The challenge</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl">An old site that quietly costs you customers.</h2>
+              <p className="mt-4 max-w-lg text-white/60">A redesign doesn’t need all three to make sense, but these are the usual signs a site is holding your business back.</p>
               <div className="mt-8 space-y-5">
                 {CHALLENGE.map((c, i) => (
                   <div key={c.t} className="flex gap-4">
@@ -477,8 +512,8 @@ export default function WebsiteRedesignPage() {
           <div className="mx-auto max-w-7xl">
             <div className="reveal-sec max-w-2xl">
               <p className="eyebrow">Our solution</p>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl">Redesign for people. Optimize for speed.</h2>
-              <p className="mt-4 text-white/60">We rethink the experience and rebuild it on a performance-first foundation, so the site looks better and works measurably faster.</p>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl">Redesign for people. Optimise for speed.</h2>
+              <p className="mt-4 text-white/60">We rethink the experience and rebuild it on a performance-first foundation, so the site looks better, works properly on mobile and loads faster, with your existing search visibility protected throughout.</p>
             </div>
             <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
               <div className="solution-scene reveal-sec rounded-3xl border border-white/10 bg-white/[.02] p-6"><SolutionScene /></div>
@@ -495,69 +530,91 @@ export default function WebsiteRedesignPage() {
           </div>
         </section>
 
+        {/* CASE STUDY */}
         <section id="case-study" className="relative px-6 py-24">
           <div className="mx-auto max-w-7xl">
             <div className="reveal-sec">
               <p className="eyebrow">Case study</p>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl">A before/after redesign that improved every Core Web Vital.</h2>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">A WordPress site rebuilt in Next.js and set up properly for search.</h2>
+              <p className="mt-4 max-w-2xl text-white/60">Sprinklers and Lawns moved from an older WordPress site to a custom Next.js build, with the technical SEO groundwork handled alongside the rebuild.</p>
             </div>
-           <div className="reveal-sec mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[.02]">
-  <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
-    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-    <span className="ml-3 font-mono text-xs text-white/40">https://www.sprinklersandlawns.com/</span>
-  </div>
-  
-  {/* Image Container */}
-  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
-    <img
-      src="/images/fourservice.jpg" // <-- Yahan apni image ka naam aur extension likho
-      alt="Client project screenshot"
-      className="h-full w-full object-cover"
-    />
-  </div>
-</div>
+
+            <div className="reveal-sec mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[.02]">
+              <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                <span className="ml-3 font-mono text-xs text-white/40">https://sprinklersandlawns.com/</span>
+              </div>
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
+                <img
+                  src="/images/fourservice.jpg"
+                  alt="Sprinklers and Lawns website, rebuilt in Next.js from WordPress by EnriPeak"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
 
             <div className="reveal-sec mt-8">
-              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Measured results</p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  { v: 71, s: "%", l: "Faster load time" },
-                  { v: 34, s: "%", l: "Higher conversion rate" },
-                  { v: 46, s: "%", l: "Lower bounce rate" },
-                  { v: 18, s: "%", l: "More organic traffic" },
-                ].map((m) => (
-                  <div key={m.l} className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
-                    <p className="font-heading text-4xl font-extrabold tabular-nums text-white" data-metric={m.v} data-suffix={m.s}>0{m.s}</p>
-                    <p className="mt-2 text-sm text-white/55">{m.l}</p>
-                  </div>
-                ))}
+              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Project scope</p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">Next.js</p>
+                  <p className="mt-2 text-sm text-white/55">Rebuilt from an older WordPress site</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold tabular-nums text-white" data-metric={25} data-suffix="">0</p>
+                  <p className="mt-2 text-sm text-white/55">Pages in the submitted sitemap</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">Indexed</p>
+                  <p className="mt-2 text-sm text-white/55">Homepage live in Google search</p>
+                </div>
               </div>
-              
             </div>
 
             <div className="reveal-sec mt-12 grid gap-8 md:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The challenge</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The brief</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— Outdated visual design and unclear navigation.</li>
-                  <li>— Poor mobile layout and tap targets.</li>
-                  <li>— Slow loading hurting conversion and SEO.</li>
+                  <li>— A WordPress site that needed modernising.</li>
+                  <li>— Clear indexing and visibility in Google Search Console.</li>
+                  <li>— One consistent web address, with www and non-www handled correctly.</li>
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Our solution</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">What we built</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— UX redesign focused on real user journeys.</li>
-                  <li>— Responsive rebuild with mobile-first components.</li>
-                  <li>— Performance optimization and Core Web Vitals tuning.</li>
+                  <li>— A custom Next.js rebuild of the whole site.</li>
+                  <li>— An XML sitemap, canonical URL and a www to non-www redirect.</li>
+                  <li>— Search Console set up and verified, with the homepage now indexed.</li>
                 </ul>
               </div>
             </div>
 
             <div className="reveal-sec mt-10">
-              <Link href="https://www.sprinklersandlawns.com/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Live demo <ArrowUpRight size={16} /></Link>
+              <Link href="https://sprinklersandlawns.com/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Visit the live website <ArrowUpRight size={16} /></Link>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="relative px-6 py-24">
+          <div className="mx-auto max-w-4xl">
+            <div className="reveal-sec">
+              <p className="eyebrow">FAQs</p>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Questions businesses ask before redesigning their website.</h2>
+            </div>
+            <div className="reveal-sec mt-10 space-y-3">
+              {FAQS.map((f) => (
+                <details key={f.q} className="group rounded-2xl border border-white/10 bg-white/[.025] p-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-bold text-white [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-heading text-base font-bold text-white">{f.q}</h3>
+                    <ChevronDown size={18} className="shrink-0 text-brand-cyan group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 text-sm leading-6 text-white/60">{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -568,7 +625,7 @@ export default function WebsiteRedesignPage() {
             <h2 className="mt-4 font-heading text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold leading-[1.05] tracking-tight">
               Turn your old site into your <span className="font-serif font-normal italic text-gradient">best salesperson.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-white/60">Share your current site and what’s not working. We’ll come back with a clear redesign and performance plan.</p>
+            <p className="mx-auto mt-5 max-w-xl text-white/60">Share your current site and what’s not working. On a free discovery call we’ll tell you honestly whether you need a full redesign or targeted improvements, and what each would involve.</p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
               <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a free discovery call <ArrowUpRight size={18} />
               </DiscoveryButton>

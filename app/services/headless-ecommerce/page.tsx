@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, ArrowRight, Store, Smartphone, Globe, Zap, LayoutDashboard, Gauge as GaugeIcon, Database, MessageSquare, Bot, FileText, ShoppingCart } from "lucide-react";
+import { ArrowUpRight, ArrowRight, Store, Smartphone, Globe, Zap, LayoutDashboard, Gauge as GaugeIcon, Database, MessageSquare, Bot, FileText, ShoppingCart, ChevronDown } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import DiscoveryButton from "@/components/DiscoveryButton";
 import Navbar from "@/components/Navbar";
@@ -14,17 +14,50 @@ import Footer from "@/components/Footer";
    ============================================================ */
 
 const CHALLENGE = [
-  { t: "Slow storefront", d: "Every interaction waits on the backend. Mobile shoppers leave before the page finishes loading." },
-  { t: "Inflexible platform", d: "A locked template stack means every new page, offer or channel needs a developer." },
-  { t: "Difficult integrations", d: "ERP, inventory and marketing tools live apart from the store, so data drifts." },
+  { t: "Slow storefront", d: "Every interaction waits on the backend, and mobile shoppers leave before the page finishes loading." },
+  { t: "Inflexible platform", d: "A locked template stack means every new page, offer or sales channel needs a developer — and a compromise." },
+  { t: "Difficult integrations", d: "Stock, orders and marketing tools live apart from the store, so data drifts and your team re-enters it by hand." },
 ];
 
 const FEATURES = [
-  { icon: Zap, t: "Fast frontend", d: "A decoupled frontend that renders quickly and scales with traffic." },
-  { icon: Store, t: "Central commerce engine", d: "One backend for products, pricing, carts and orders across channels." },
-  { icon: Globe, t: "Composable channels", d: "Web, mobile and marketplaces connected through documented APIs." },
+  { icon: Zap, t: "Fast frontend", d: "A decoupled frontend that renders quickly and scales with your traffic." },
+  { icon: Store, t: "Central commerce engine", d: "One backend for products, pricing, carts and orders, shared across every channel." },
+  { icon: Globe, t: "Composable channels", d: "Web, mobile and marketplaces connected through documented APIs, where the platforms you use support them." },
   { icon: Smartphone, t: "Mobile-first UX", d: "Checkout and browsing designed for the device most shoppers use." },
 ];
+
+const FAQS = [
+  { q: "What is headless ecommerce?", a: "In a headless setup, the storefront customers see is separate from the commerce engine that handles products, pricing, carts and orders. The two communicate through APIs. That lets you build a fast, custom front end and reuse the same backend for other channels." },
+  { q: "What does composable commerce mean?", a: "Composable commerce means assembling your store from best-fit components, such as a storefront, payments, search and inventory, connected through APIs instead of relying on one platform to do everything. You can upgrade or replace one part without rebuilding the rest." },
+  { q: "Is headless the right choice for my business?", a: "Not always. A standard hosted platform is often the sensible choice for a straightforward store. Headless tends to pay off when speed, custom experiences, several sales channels or complex integrations matter. We’ll tell you honestly if a simpler option would serve you better." },
+  { q: "How much does headless ecommerce development cost?", a: "Cost depends on scope. The main factors are catalogue size, custom features, payment and checkout requirements, integrations with stock, ERP or marketing tools, data migration, design complexity, hosting and ongoing support. After a discovery call we can recommend a sensible first release and give you a clear estimate for it." },
+  { q: "How long does it take to build a headless store?", a: "It depends on scope. A focused store with a small catalogue takes far less time than a multi-channel build with several integrations and a large migration. We build in stages and agree a timeline once the scope is defined, rather than quoting a date before we understand what you need." },
+  { q: "Can you integrate with our stock, ERP and marketing tools?", a: "In most cases, yes, where the other system offers an API or another supported way to exchange data. During discovery we check what each tool supports, so there are no surprises later." },
+  { q: "Can you migrate us from our current platform?", a: "Usually, yes. We assess your products, customers and orders, plan how they map to the new setup and test the migration before launch. We also plan redirects to protect your existing search visibility. The effort depends on the volume and quality of your current data." },
+];
+
+const SERVICE_NAME = "Headless & Composable E-commerce Development";
+const SERVICE_TYPE = "Headless ecommerce development";
+const SERVICE_KEYWORDS = "headless ecommerce development UK, composable commerce UK, headless commerce agency, Next.js ecommerce development, custom ecommerce website development UK, ecommerce integration services";
+const SERVICE_DESC = "Headless and composable ecommerce development for UK brands: fast storefronts connected to one central commerce engine, with your other systems integrated through APIs.";
+
+const LD = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: SERVICE_NAME,
+    serviceType: SERVICE_TYPE,
+    description: SERVICE_DESC,
+    keywords: SERVICE_KEYWORDS,
+    provider: { "@type": "Organization", name: "EnriPeak", url: "https://www.enripeak.com" },
+    areaServed: { "@type": "Country", name: "United Kingdom" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+]).replace(/</g, "\\u003c");
 
 const TECHNOLOGIES = [
   { name: "HTML5", icon: "html5", color: "E34F26" },
@@ -387,6 +420,7 @@ export default function HeadlessEcommercePage() {
     <>
       <Navbar />
       <div ref={root} className="overflow-hidden">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: LD }} />
         <SceneDefs />
         
         {/* HERO */}
@@ -396,13 +430,13 @@ export default function HeadlessEcommercePage() {
             <div>
               <p className="eyebrow">Web Development · 02</p>
               <h1 className="mt-4 font-heading text-[clamp(2.4rem,5.5vw,4.4rem)] font-extrabold leading-[1.04] tracking-tight">
-                Headless &amp; <span className="font-serif font-normal italic text-gradient">composable e-commerce</span> that keeps up with your customers.
+                Headless &amp; <span className="font-serif font-normal italic text-gradient">composable ecommerce development</span> for UK brands outgrowing their store.
               </h1>
               <p className="mt-6 max-w-lg text-lg text-white/60">
-                One commerce engine, connected to fast storefronts across web, mobile and marketplaces. Flexible enough to change, fast enough to convert.
+                EnriPeak builds fast, flexible online stores: a modern storefront connected to one central commerce engine, so you can change the front end, add sales channels and connect your other systems without rebuilding from scratch.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a discovery call <ArrowUpRight size={18} /></DiscoveryButton>
+                <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a Free Discovery Call <ArrowUpRight size={18} /></DiscoveryButton>
                 <Link href="#case-study" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">See the case study <ArrowRight size={16} /></Link>
               </div>
             </div>
@@ -459,6 +493,7 @@ export default function HeadlessEcommercePage() {
             <div className="reveal-sec">
               <p className="eyebrow">The challenge</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl">A slow storefront loses the sale before checkout.</h2>
+              <p className="mt-4 max-w-lg text-white/60">Not every store has all three, but they are the usual reasons businesses start looking beyond a standard platform.</p>
               <div className="mt-8 space-y-5">
                 {CHALLENGE.map((c, i) => (
                   <div key={c.t} className="flex gap-4">
@@ -481,7 +516,7 @@ export default function HeadlessEcommercePage() {
             <div className="reveal-sec max-w-2xl">
               <p className="eyebrow">Our solution</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl">A decoupled frontend on a central commerce engine.</h2>
-              <p className="mt-4 text-white/60">We separate what customers see from how orders are processed — so the storefront can be fast and flexible, while the commerce core stays the single source of truth.</p>
+              <p className="mt-4 text-white/60">We separate what customers see from how orders are processed, so the storefront can be fast and flexible while the commerce core stays the single source of truth for products, pricing, carts and orders.</p>
             </div>
             <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
               <div className="solution-scene reveal-sec rounded-3xl border border-white/10 bg-white/[.02] p-6"><SolutionScene /></div>
@@ -503,65 +538,86 @@ export default function HeadlessEcommercePage() {
           <div className="mx-auto max-w-7xl">
             <div className="reveal-sec">
               <p className="eyebrow">Case study</p>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl">A storefront rebuilt for speed, with one commerce backend for every channel.</h2>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">A decoupled online store for a pre-owned luxury resale brand.</h2>
+              <p className="mt-4 max-w-2xl text-white/60">Aethelles sells pre-owned luxury and streetwear online. We built the storefront and the commerce backend as separate, connected parts.</p>
             </div>
+
             <div className="reveal-sec mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[.02]">
-  <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
-    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-    <span className="ml-3 font-mono text-xs text-white/40">https://aethelles.com/</span>
-  </div>
-  
-  {/* Image Container */}
-  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
-    <img
-      src="/images/thirdservice.jpg" // <-- Yahan apni image ka naam aur extension likho
-      alt="Client project screenshot"
-      className="h-full w-full object-cover"
-    />
-  </div>
-</div>
+              <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                <span className="ml-3 font-mono text-xs text-white/40">https://aethelles.com/</span>
+              </div>
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
+                <img
+                  src="/images/thirdservice.jpg"
+                  alt="Aethelles pre-owned luxury and streetwear online store, a decoupled ecommerce build by EnriPeak"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
 
             <div className="reveal-sec mt-8">
-              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Measured results</p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  { v: 62, s: "%", l: "Faster page load" },
-                  { v: 28, s: "%", l: "Higher conversion rate" },
-                  { v: 41, s: "%", l: "More checkouts completed" },
-                  { v: 19, s: "%", l: "Revenue per visitor up" },
-                ].map((m) => (
-                  <div key={m.l} className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
-                    <p className="font-heading text-4xl font-extrabold tabular-nums text-white" data-metric={m.v} data-suffix={m.s}>0{m.s}</p>
-                    <p className="mt-2 text-sm text-white/55">{m.l}</p>
-                  </div>
-                ))}
+              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Project scope</p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">Next.js</p>
+                  <p className="mt-2 text-sm text-white/55">Storefront frontend</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">Stripe</p>
+                  <p className="mt-2 text-sm text-white/55">Payment integration</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">CSV</p>
+                  <p className="mt-2 text-sm text-white/55">Bulk product upload for admins</p>
+                </div>
               </div>
-             
             </div>
 
             <div className="reveal-sec mt-12 grid gap-8 md:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The challenge</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The brief</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— Slow, template-locked storefront.</li>
-                  <li>— Every campaign change needed a developer.</li>
-                  <li>— Inventory data out of sync with the store.</li>
+                  <li>— An online store for pre-owned luxury and streetwear.</li>
+                  <li>— Secure online payments at checkout.</li>
+                  <li>— An efficient way for the team to add products in bulk.</li>
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Our solution</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">What we built</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— Decoupled frontend for fast rendering.</li>
-                  <li>— Central commerce engine for all channels.</li>
-                  <li>— Documented APIs connecting ERP and marketing tools.</li>
+                  <li>— A Next.js storefront connected to a separate Express API.</li>
+                  <li>— Stripe payment integration and a PostgreSQL database.</li>
+                  <li>— An admin area with bulk CSV product upload.</li>
                 </ul>
               </div>
             </div>
 
             <div className="reveal-sec mt-10">
-              <Link href="https://aethelles.com/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Live demo <ArrowUpRight size={16} /></Link>
+              <Link href="https://aethelles.com/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Visit the live website <ArrowUpRight size={16} /></Link>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="relative px-6 py-24">
+          <div className="mx-auto max-w-4xl">
+            <div className="reveal-sec">
+              <p className="eyebrow">FAQs</p>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Questions brands ask before going headless.</h2>
+            </div>
+            <div className="reveal-sec mt-10 space-y-3">
+              {FAQS.map((f) => (
+                <details key={f.q} className="group rounded-2xl border border-white/10 bg-white/[.025] p-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-bold text-white [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-heading text-base font-bold text-white">{f.q}</h3>
+                    <ChevronDown size={18} className="shrink-0 text-brand-cyan group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 text-sm leading-6 text-white/60">{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -573,7 +629,7 @@ export default function HeadlessEcommercePage() {
             <h2 className="mt-4 font-heading text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold leading-[1.05] tracking-tight">
               Make your storefront <span className="font-serif font-normal italic text-gradient">fast and flexible.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us where your store slows down and which channels you want to sell on. We’ll map the right architecture.</p>
+            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us where your store slows down and which channels you want to sell on. On a free discovery call we’ll map the right architecture and tell you honestly whether headless is the right fit.</p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
         <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a free discovery call <ArrowUpRight size={18} /></DiscoveryButton>
               <Link href="/services" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">Explore all services <ArrowRight size={16} /></Link>

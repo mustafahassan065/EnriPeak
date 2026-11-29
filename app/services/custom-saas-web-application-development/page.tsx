@@ -13,18 +13,52 @@ import Footer from "@/components/Footer";
    SERVICE 01 — CUSTOM SAAS & WEB APPLICATION DEVELOPMENT
    ============================================================ */
 
+const SERVICE_NAME = "Custom SaaS & Web Application Development";
+const SERVICE_TYPE = "Custom web application development";
+const SERVICE_KEYWORDS = "custom web application development UK, SaaS development UK, bespoke software development, client portal development, web application development company UK, custom business software";
+const SERVICE_DESC = "Custom SaaS, client portal and web application development for UK businesses that want to replace disconnected tools and manual workflows with one secure system.";
+
 const CHALLENGE = [
-  { t: "Disconnected tools", d: "Data lives in spreadsheets, email and three different apps. Nobody has one reliable view." },
-  { t: "Manual workflows", d: "Your team copies numbers between systems because nothing talks to each other." },
-  { t: "Limited visibility", d: "You can’t see pipeline, usage or performance without asking someone to build a report." },
+  { t: "Disconnected tools", d: "Customer records sit in a CRM, quotes in spreadsheets and approvals in email. Nobody has one reliable view of what is actually happening." },
+  { t: "Manual workflows", d: "Your team re-keys the same information into several systems. It costs time, and the errors only surface later in reports and invoices." },
+  { t: "Limited visibility", d: "Answering a simple question about pipeline, usage or performance means asking someone to build a report — and hoping it’s current." },
 ];
 
 const FEATURES = [
-  { icon: LayoutDashboard, t: "Role-based dashboards", d: "Every user sees the data and actions relevant to their role — not a wall of everything." },
+  { icon: LayoutDashboard, t: "Role-based dashboards", d: "Admins, staff and customers each see the data and actions relevant to them — not a wall of everything." },
   { icon: Users, t: "User management", d: "Invite, permission and audit team access without touching code." },
-  { icon: Plug, t: "Integrations", d: "Connected to the tools you already use via secure, documented APIs." },
-  { icon: ShieldCheck, t: "Secure by design", d: "Authentication, permissions and data boundaries designed in from the first sprint." },
+  { icon: Plug, t: "Integrations", d: "Connect the tools you already use through documented APIs — payments, email, accounting or your CRM, wherever the other system supports it." },
+  { icon: ShieldCheck, t: "Secure by design", d: "Authentication, permissions and data boundaries are designed in from the first sprint, with your data-protection requirements agreed up front." },
 ];
+
+const FAQS = [
+  { q: "What is custom web application development?", a: "It means building software around how your business works, instead of adapting your process to a generic product. A custom web application runs in the browser and can include customer or client portals, admin dashboards, user accounts and permissions, booking or approval workflows, reporting and connections to the other tools you use." },
+  { q: "How much does custom software development cost?", a: "Cost depends on scope rather than a fixed rate card. The main factors are the number of user roles, how many screens and workflows are involved, the integrations required (payments, email, accounting, CRM), data migration, design complexity and the level of ongoing support. After a discovery call we can recommend a sensible first release and give you a clear estimate for it, so you can start with the part that delivers the most value." },
+  { q: "How long does it take to build a web application?", a: "It depends on scope. A focused first release with a handful of workflows takes far less time than a multi-role platform with many integrations. We plan in stages so you see working software early, and we agree a timeline once the scope is defined rather than quoting a date before we understand what you need." },
+  { q: "Should I choose custom software or an off-the-shelf tool?", a: "Off-the-shelf tools are often the right choice when your process is standard and they cover most of what you need. Custom development tends to make sense when you’re joining tools together with spreadsheets, paying for features you don’t use, or your process is a genuine point of difference. We’ll tell you honestly if an existing product would serve you better." },
+  { q: "Can you integrate with the tools we already use?", a: "In most cases, yes, where the other system offers an API or another supported way to exchange data. Common examples are payment providers, email services, accounting tools and CRMs. During discovery we check what each tool supports, so there are no surprises later." },
+  { q: "How do you handle security and personal data?", a: "Security is considered from the first sprint: authentication, role-based permissions and data boundaries are part of the design rather than added at the end. If your application handles personal data, we discuss your UK GDPR responsibilities, hosting and data-handling needs with you during discovery. We don’t make blanket guarantees; we agree what your specific project requires." },
+  { q: "Do you support the application after launch?", a: "Launch isn’t the end of the work. Once real users are on the system, we can keep improving it based on how they use it. Support and maintenance arrangements are agreed with you before go-live." },
+];
+
+
+const LD = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: SERVICE_NAME,
+    serviceType: SERVICE_TYPE,
+    description: SERVICE_DESC,
+    keywords: SERVICE_KEYWORDS,
+    provider: { "@type": "Organization", name: "EnriPeak", url: "https://www.enripeak.com" },
+    areaServed: { "@type": "Country", name: "United Kingdom" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+]).replace(/</g, "\\u003c");
 
 // Real technology logos via Simple Icons CDN — each with its official brand colour (hex, no #)
 const TECHNOLOGIES = [
@@ -542,6 +576,7 @@ export default function CustomSaasPage() {
     <>
       <Navbar />
       <div ref={root} className="overflow-hidden bg-[#08141A]">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: LD }} />
         <SceneDefs />
         
         {/* HERO */}
@@ -551,13 +586,13 @@ export default function CustomSaasPage() {
             <div>
               <p className="eyebrow">Web Development · 01</p>
               <h1 className="mt-4 font-heading text-[clamp(2.4rem,5.5vw,4.4rem)] font-extrabold leading-[1.04] tracking-tight text-white">
-                Custom SaaS &amp; <span className="font-serif font-normal italic text-gradient">web applications</span> built around how your business actually works.
+                Custom <span className="font-serif font-normal italic text-gradient">web application development</span> for UK businesses that have outgrown their tools.
               </h1>
               <p className="mt-6 max-w-lg text-lg text-white/60">
-                We design and build the software your operation needs — dashboards, portals, user management and integrations that replace disconnected tools with one reliable system.
+                EnriPeak designs and builds custom SaaS products, client portals and internal web applications — replacing disconnected tools and spreadsheets with one reliable system that fits how your team really works.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a discovery call <ArrowUpRight size={18} /></DiscoveryButton>
+                <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a Free Discovery Call <ArrowUpRight size={18} /></DiscoveryButton>
                 <Link href="#case-study" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">See the case study <ArrowRight size={16} /></Link>
               </div>
               <ul className="mt-10 grid gap-3 text-sm text-white/55 sm:grid-cols-2">
@@ -621,6 +656,7 @@ export default function CustomSaasPage() {
             <div className="reveal-sec">
               <p className="eyebrow">The challenge</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Disconnected tools. Manual work. No clear view.</h2>
+              <p className="mt-4 max-w-lg text-white/60">Not every business runs into all three, but these are the usual signs that off-the-shelf software has been outgrown.</p>
               <div className="mt-8 space-y-5">
                 {CHALLENGE.map((c, i) => (
                   <div key={c.t} className="flex gap-4">
@@ -645,7 +681,7 @@ export default function CustomSaasPage() {
             <div className="reveal-sec max-w-2xl">
               <p className="eyebrow">Our solution</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">One custom system, designed around your workflow.</h2>
-              <p className="mt-4 text-white/60">We map your process first, then build the architecture, interfaces and integrations that make it work — with permissions and data boundaries designed in.</p>
+              <p className="mt-4 text-white/60">We map your process first, then build the architecture, interfaces and integrations that make it work. Permissions and data boundaries are designed in from the start, and the result is one system your whole team can rely on.</p>
             </div>
             <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
               <div className="solution-scene reveal-sec rounded-3xl border border-white/10 bg-white/[.02] p-6">
@@ -669,66 +705,86 @@ export default function CustomSaasPage() {
           <div className="mx-auto max-w-7xl">
             <div className="reveal-sec">
               <p className="eyebrow">Case study</p>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">A project built to replace three tools and endless spreadsheets.</h2>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">A booking platform with a custom admin portal and assessor workflow.</h2>
+              <p className="mt-4 max-w-2xl text-white/60">Manchester Certify needed more than a brochure website: online booking, back-office management and a way to coordinate field assessors, all connected.</p>
             </div>
 
             <div className="reveal-sec mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[.02]">
-  <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
-    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-    <span className="ml-3 font-mono text-xs text-white/40">https://manchestercertify.co.uk/</span>
-  </div>
-  
-  {/* Image Container */}
-  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
-    <img
-      src="/images/firstservice.jpg" // <-- Yahan apni image ka naam aur extension likho
-      alt="Client project screenshot"
-      className="h-full w-full object-cover"
-    />
-  </div>
-</div>
+              <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                <span className="ml-3 font-mono text-xs text-white/40">https://manchestercertify.co.uk/</span>
+              </div>
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
+                <img
+                  src="/images/firstservice.jpg"
+                  alt="Manchester Certify certification services website, a custom web application built by EnriPeak"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
 
             <div className="reveal-sec mt-8">
-              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Measured results</p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  { v: 35, s: "%", l: "Faster processing" },
-                  { v: 12, s: "h", l: "Time saved weekly" },
-                  { v: 80, s: "%", l: "Tasks automated" },
-                  { v: 3, s: "x", l: "Faster user onboarding" },
-                ].map((m) => (
-                  <div key={m.l} className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
-                    <p className="font-heading text-4xl font-extrabold tabular-nums text-white" data-metric={m.v} data-suffix={m.s}>0{m.s}</p>
-                    <p className="mt-2 text-sm text-white/55">{m.l}</p>
-                  </div>
-                ))}
+              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Project scope</p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold tabular-nums text-white" data-metric={11} data-suffix="">0</p>
+                  <p className="mt-2 text-sm text-white/55">Admin portal modules</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold tabular-nums text-white" data-metric={4} data-suffix="">0</p>
+                  <p className="mt-2 text-sm text-white/55">Service lines on one booking system</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold tabular-nums text-white" data-metric={3} data-suffix="">0</p>
+                  <p className="mt-2 text-sm text-white/55">User types: admin, assessor and customer</p>
+                </div>
               </div>
-              
             </div>
 
             <div className="reveal-sec mt-12 grid gap-8 md:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The challenge</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The brief</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— Three disconnected tools with no shared data.</li>
-                  <li>— Weekly reporting required manual copy-paste.</li>
-                  <li>— No visibility into usage or pipeline.</li>
+                  <li>— Customers needed a simple way to book certification services online.</li>
+                  <li>— The business needed appointments, customers, invoices and payments managed in one place.</li>
+                  <li>— Field assessors needed to see, accept and report on their own jobs.</li>
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Our solution</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">What we built</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— One custom application with shared data model.</li>
-                  <li>— Role-based dashboards and automated reporting.</li>
-                  <li>— Secure integrations with existing tools.</li>
+                  <li>— A public booking page with slots generated from configurable working hours.</li>
+                  <li>— An admin portal covering appointments, customers, invoices, services, calendar, reports and settings.</li>
+                  <li>— An assessor portal with job offers, acceptance and job reports, built with Next.js, Node.js and PostgreSQL.</li>
                 </ul>
               </div>
             </div>
 
             <div className="reveal-sec mt-10">
-              <Link href="https://manchestercertify.co.uk/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Live demo <ArrowUpRight size={16} /></Link>
+              <Link href="https://manchestercertify.co.uk/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Visit the live website <ArrowUpRight size={16} /></Link>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="relative px-6 py-24">
+          <div className="mx-auto max-w-4xl">
+            <div className="reveal-sec">
+              <p className="eyebrow">FAQs</p>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Questions buyers ask before commissioning a web application.</h2>
+            </div>
+            <div className="reveal-sec mt-10 space-y-3">
+              {FAQS.map((f) => (
+                <details key={f.q} className="group rounded-2xl border border-white/10 bg-white/[.025] p-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-bold text-white [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-heading text-base font-bold text-white">{f.q}</h3>
+                    <ChevronDown size={18} className="shrink-0 text-brand-cyan group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 text-sm leading-6 text-white/60">{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -740,7 +796,7 @@ export default function CustomSaasPage() {
             <h2 className="mt-4 font-heading text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold leading-[1.05] tracking-tight text-white">
               Replace disconnected tools with <span className="font-serif font-normal italic text-gradient">one clear system.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us what your team has to juggle today. We’ll map the workflow and recommend the most sensible first build.</p>
+            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us what your team has to juggle today. On a free discovery call we’ll map the workflow, talk through your options honestly and recommend the most sensible first build.</p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
               <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a free discovery call <ArrowUpRight size={18} /></DiscoveryButton>
               <Link href="/services" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">Explore all services <ArrowRight size={16} /></Link>

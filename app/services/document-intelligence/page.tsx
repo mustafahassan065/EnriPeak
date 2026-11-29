@@ -14,17 +14,50 @@ import Footer from "@/components/Footer";
    ============================================================ */
 
 const CHALLENGE = [
-  { t: "Manual document review", d: "Someone reads every invoice, contract or form to extract the numbers." },
-  { t: "Unstructured data", d: "The information is there, but locked inside PDFs and scans." },
-  { t: "Slow extraction", d: "Reports and decisions wait on someone with time to read and re-type." },
+  { t: "Manual document review", d: "Someone reads every invoice, contract or form to extract the numbers — and re-types them into another system." },
+  { t: "Unstructured data", d: "The information is there, but locked inside PDFs and scans, so it can’t be searched or reported on." },
+  { t: "Slow extraction", d: "Reports and decisions wait on someone with the time to read and re-type." },
 ];
 
 const FEATURES = [
-  { icon: FileSearch, t: "Document processing", d: "Reads PDFs, scans and forms — structured or messy." },
+  { icon: FileSearch, t: "Document processing", d: "Reads PDFs, scans and forms, structured or messy, within the limits of scan quality." },
   { icon: Tags, t: "AI extraction", d: "Pulls the fields that matter and understands the surrounding context." },
   { icon: Table2, t: "Classification", d: "Groups documents by type and routes them to the right place." },
   { icon: Download, t: "Structured outputs", d: "Clean data ready for your dashboard, spreadsheet or downstream system." },
 ];
+
+const FAQS = [
+  { q: "What is AI document processing?", a: "AI document processing, often called intelligent document processing, uses text recognition (OCR) and AI models to read documents, pick out the fields you need, such as dates, totals or names, and turn them into structured data. It replaces much of the manual reading and re-typing." },
+  { q: "What types of documents can it handle?", a: "Common examples are invoices, contracts, forms, reports and other PDFs or scans. How well a document is handled depends on its quality and layout: clean digital PDFs are easier than poor scans or handwriting. We test on your own documents to see what is realistic." },
+  { q: "How accurate is AI data extraction?", a: "Accuracy varies with document type, scan quality and layout, so we don’t promise a fixed figure in advance. We test on your real documents before launch and build in safeguards such as validation rules and flagging uncertain results for a person to check." },
+  { q: "Can the extracted data go into our existing systems?", a: "In many cases, yes. Output can be delivered as structured data to a dashboard, spreadsheet or another system through an API or export, wherever your tools support it. We check what is possible during discovery." },
+  { q: "How much does AI document processing cost?", a: "Cost depends on scope. The main factors are the number and variety of document types, the volume you process, the accuracy and review level you need, how the data is delivered to your systems, and hosting. Ongoing usage costs of the AI models also vary with volume. After a discovery call we can recommend a sensible first version and give you a clear estimate for it." },
+  { q: "How long does it take to build a document processing system?", a: "It depends on how many document types are involved and how consistent they are. A single, well-structured document type takes far less time than many varied ones. We agree a timeline once the scope is defined, rather than quoting a date before we understand what you need." },
+  { q: "How is confidential or personal data in documents handled?", a: "Documents often contain confidential or personal information, so we discuss your UK GDPR responsibilities, where data is processed and stored, and the choice of AI provider with you during discovery. We don’t make blanket guarantees; we agree what your project requires." },
+];
+
+const SERVICE_NAME = "AI-Powered Data & Document Intelligence";
+const SERVICE_TYPE = "AI document processing and data extraction";
+const SERVICE_KEYWORDS = "AI document processing UK, intelligent document processing UK, AI invoice data extraction, document data extraction software, AI OCR, PDF data extraction AI, document classification AI";
+const SERVICE_DESC = "AI document processing for UK businesses: extract, classify and structure data from PDFs, scans, invoices and forms, with checks and human review where accuracy matters.";
+
+const LD = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: SERVICE_NAME,
+    serviceType: SERVICE_TYPE,
+    description: SERVICE_DESC,
+    keywords: SERVICE_KEYWORDS,
+    provider: { "@type": "Organization", name: "EnriPeak", url: "https://www.enripeak.com" },
+    areaServed: { "@type": "Country", name: "United Kingdom" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+]).replace(/</g, "\\u003c");
 
 const TECHNOLOGIES = [
   // OCR & Layout
@@ -314,6 +347,7 @@ export default function DocumentIntelligencePage() {
     <>
       <Navbar />
       <div ref={root} className="overflow-hidden bg-[#08141A]">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: LD }} />
         <SceneDefs />
         
         <section className="relative px-6 pb-20 pt-32 md:pt-40">
@@ -325,10 +359,10 @@ export default function DocumentIntelligencePage() {
                 AI-powered data &amp; <span className="font-serif font-normal italic text-gradient">document intelligence</span> that turns PDFs into answers.
               </h1>
               <p className="mt-6 max-w-lg text-lg text-white/60">
-                Upload a document, and the system reads it, extracts the fields that matter, classifies it and produces structured data ready for your dashboard or system.
+                EnriPeak builds AI document processing systems for UK businesses. Upload a document and the system reads it, extracts the fields that matter, classifies it and produces structured data for your dashboard or system, with uncertain results flagged for a person to check.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <DiscoveryButton  className="btn-amber inline-flex items-center gap-2">Book a discovery call <ArrowUpRight size={18} /></DiscoveryButton>
+                <DiscoveryButton  className="btn-amber inline-flex items-center gap-2">Book a Free Discovery Call <ArrowUpRight size={18} /></DiscoveryButton>
                 <Link href="#case-study" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">See the case study <ArrowRight size={16} /></Link>
               </div>
             </div>
@@ -379,6 +413,7 @@ export default function DocumentIntelligencePage() {
             <div className="reveal-sec">
               <p className="eyebrow">The challenge</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Manual review. Unstructured data. Slow extraction.</h2>
+              <p className="mt-4 max-w-lg text-white/60">Not every business deals with all three, but these are the usual signs that documents have become a bottleneck.</p>
               <div className="mt-8 space-y-5">
                 {CHALLENGE.map((c, i) => (
                   <div key={c.t} className="flex gap-4">
@@ -400,7 +435,7 @@ export default function DocumentIntelligencePage() {
             <div className="reveal-sec max-w-2xl">
               <p className="eyebrow">Our solution</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Read once. Extract once. Trust the output.</h2>
-              <p className="mt-4 text-white/60">We design the extraction around the fields you actually need, handle messy documents with clear failure states, and route structured data into the tools your team already uses.</p>
+              <p className="mt-4 text-white/60">We design the extraction around the fields you actually need, handle messy documents with clear failure states, let a person review anything uncertain, and route structured data into the tools your team already uses.</p>
             </div>
             <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
               <div className="solution-scene reveal-sec rounded-3xl border border-white/10 bg-white/[.02] p-6"><SolutionScene /></div>
@@ -435,7 +470,7 @@ export default function DocumentIntelligencePage() {
   <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
     <img
       src="/images/eightservice.jpg" // <-- Yahan apni image ka naam aur extension likho
-      alt="Client project screenshot"
+      alt="AI document processing pipeline project built by EnriPeak"
       className="h-full w-full object-cover"
     />
   </div>
@@ -484,13 +519,34 @@ export default function DocumentIntelligencePage() {
           </div>
         </section>
 
+        {/* FAQ */}
+        <section id="faq" className="relative px-6 py-24">
+          <div className="mx-auto max-w-4xl">
+            <div className="reveal-sec">
+              <p className="eyebrow">FAQs</p>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Questions businesses ask before automating document processing.</h2>
+            </div>
+            <div className="reveal-sec mt-10 space-y-3">
+              {FAQS.map((f) => (
+                <details key={f.q} className="group rounded-2xl border border-white/10 bg-white/[.025] p-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-bold text-white [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-heading text-base font-bold text-white">{f.q}</h3>
+                    <ChevronDown size={18} className="shrink-0 text-brand-cyan group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 text-sm leading-6 text-white/60">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="relative px-6 py-28">
           <div className="mx-auto max-w-4xl text-center">
             <p className="eyebrow justify-center">Let’s talk</p>
             <h2 className="mt-4 font-heading text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold leading-[1.05] tracking-tight text-white">
               Turn your documents into <span className="font-serif font-normal italic text-gradient">clean, usable data.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us what documents slow your team down and which fields you actually need. We’ll map the extraction pipeline.</p>
+            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us what documents slow your team down and which fields you actually need. On a free discovery call we’ll map the extraction pipeline and tell you honestly what accuracy to expect on your own documents.</p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
              <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a free discovery call <ArrowUpRight size={18} /></DiscoveryButton>
               <Link href="/services" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">Explore all services <ArrowRight size={16} /></Link>

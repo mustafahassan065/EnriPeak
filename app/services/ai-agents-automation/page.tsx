@@ -14,17 +14,50 @@ import Footer from "@/components/Footer";
    ============================================================ */
 
 const CHALLENGE = [
-  { t: "Repetitive tasks", d: "Your team spends hours copying data, sending follow-ups and moving records between tools." },
+  { t: "Repetitive tasks", d: "Your team spends hours copying data, sending follow-ups and moving records between tools — time that could go on work that needs judgement." },
   { t: "Manual handoffs", d: "Work waits in someone’s inbox. Nobody knows whose turn it is or what happens next." },
   { t: "Slow operations", d: "Simple processes take days because they depend on people being available." },
 ];
 
 const FEATURES = [
-  { icon: Workflow, t: "AI agents", d: "Agents that retrieve information, decide the next step and complete multi-stage tasks." },
-  { icon: Plug, t: "Tool integrations", d: "Connected to the apps your team already uses via secure, documented APIs." },
+  { icon: Workflow, t: "AI agents", d: "Agents that read information, decide the next step and complete defined multi-stage tasks, such as qualifying an enquiry or preparing a report." },
+  { icon: Plug, t: "Tool integrations", d: "Connected to the apps your team already uses via secure, documented APIs, wherever those tools support it." },
   { icon: UserCheck, t: "Human approvals", d: "Sensitive steps pause for a person to review and approve — nothing important runs unattended." },
   { icon: Clock, t: "Audit & monitoring", d: "Every run is logged, so you can see what happened and why." },
 ];
+
+const FAQS = [
+  { q: "What is an AI agent?", a: "An AI agent is software that uses an AI model to work through a defined, multi-step task: reading information, deciding what to do next and taking actions in your tools, within the permissions and instructions you set. Ordinary rule-based automation follows a fixed “if this, then that” path and struggles with anything unexpected. An agent can handle messier inputs, such as emails or documents, while you stay in control through clear limits and approvals." },
+  { q: "What business processes can AI agents automate?", a: "Typically processes with repeatable steps and some element of judgement: lead qualification and routing, handling and following up enquiries, preparing internal reports, sorting and summarising information, routine admin and document-driven workflows. Whether a process is a good fit depends on how well defined it is and what an error would cost, and we assess that with you on a discovery call." },
+  { q: "How much does AI workflow automation cost?", a: "Cost depends on scope. The main factors are how many steps and decisions the process involves, how many tools it needs to connect to, how messy the inputs are, how much human review is built in, and the level of testing, monitoring and support afterwards. Ongoing usage costs of the AI model also vary with volume. After a discovery call we can recommend a sensible first workflow and give you a clear estimate for it." },
+  { q: "Can AI agents work with our existing business software?", a: "In many cases, yes, where your tools offer an API or another supported way to connect. During discovery we check what each tool allows, so there are no surprises later." },
+  { q: "Can a person review what an AI agent does?", a: "Yes. We design approval points into the workflow so sensitive steps pause for a person to review before anything happens, and each run is logged so you can see what the agent did and why." },
+  { q: "How long does it take to build an AI automation system?", a: "It depends on the process. A single, well-defined workflow takes far less time than several connected ones with many integrations. We usually start with one process, test it properly and agree a timeline once the scope is clear, rather than quoting a date before we understand what you need." },
+  { q: "Is AI automation suitable for small businesses?", a: "Often, yes, particularly where a small team loses time to repetitive admin. We usually recommend starting with one well-defined process and expanding once it is proven, rather than automating everything at once. We’ll also tell you honestly if a process isn’t worth automating." },
+];
+
+const SERVICE_NAME = "AI Agents & Business Workflow Automation";
+const SERVICE_TYPE = "AI agent development and business workflow automation";
+const SERVICE_KEYWORDS = "AI automation agency UK, AI agent development UK, AI workflow automation, business process automation UK, AI automation services UK, AI automation for SMEs, custom AI agents for businesses";
+const SERVICE_DESC = "AI agent development and workflow automation for UK businesses: practical agents that complete defined multi-step tasks across your tools, with human approval where it matters.";
+
+const LD = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: SERVICE_NAME,
+    serviceType: SERVICE_TYPE,
+    description: SERVICE_DESC,
+    keywords: SERVICE_KEYWORDS,
+    provider: { "@type": "Organization", name: "EnriPeak", url: "https://www.enripeak.com" },
+    areaServed: { "@type": "Country", name: "United Kingdom" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+]).replace(/</g, "\\u003c");
 
 const TECHNOLOGIES = [
   // Orchestration
@@ -347,6 +380,7 @@ export default function AiAgentsPage() {
     <>
       <Navbar />
       <div ref={root} className="overflow-hidden bg-[#08141A]">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: LD }} />
         <SceneDefs />
         
         <section className="relative px-6 pb-20 pt-32 md:pt-40">
@@ -355,13 +389,13 @@ export default function AiAgentsPage() {
             <div>
               <p className="eyebrow">AI Solutions · 05</p>
               <h1 className="mt-4 font-heading text-[clamp(2.4rem,5.5vw,4.4rem)] font-extrabold leading-[1.04] tracking-tight text-white">
-                AI agents &amp; <span className="font-serif font-normal italic text-gradient">workflow automation</span> that take work off your team.
+                AI agents &amp; <span className="font-serif font-normal italic text-gradient">workflow automation</span> that take repetitive work off your team.
               </h1>
               <p className="mt-6 max-w-lg text-lg text-white/60">
-                Agents that retrieve information, take action in your tools and complete multi-step tasks — with human approval wherever it matters.
+                EnriPeak is an AI automation agency building practical AI agents and workflow systems for UK businesses. They complete defined multi-step tasks across your tools, within clear permissions, with a person approving the steps that matter.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a discovery call <ArrowUpRight size={18} /></DiscoveryButton>
+                <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a Free Discovery Call <ArrowUpRight size={18} /></DiscoveryButton>
                 <Link href="#case-study" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">See the case study <ArrowRight size={16} /></Link>
               </div>
             </div>
@@ -414,6 +448,7 @@ export default function AiAgentsPage() {
             <div className="reveal-sec">
               <p className="eyebrow">The challenge</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Repetitive tasks. Manual handoffs. Slow operations.</h2>
+              <p className="mt-4 max-w-lg text-white/60">Not every business runs into all three, but these are the usual signs that manual processes have become a bottleneck.</p>
               <div className="mt-8 space-y-5">
                 {CHALLENGE.map((c, i) => (
                   <div key={c.t} className="flex gap-4">
@@ -436,7 +471,7 @@ export default function AiAgentsPage() {
             <div className="reveal-sec max-w-2xl">
               <p className="eyebrow">Our solution</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Agents, workflows and approvals — built around your process.</h2>
-              <p className="mt-4 text-white/60">We start with the task and design the AI around it: what it should do, which tools it should call, and where a person needs to approve.</p>
+              <p className="mt-4 text-white/60">We start with the task and design the AI around it: what it should do, which tools it may use, and where a person needs to approve. Agents work within defined permissions and instructions, so you always know the limits.</p>
             </div>
             <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
               <div className="solution-scene reveal-sec rounded-3xl border border-white/10 bg-white/[.02] p-6"><SolutionScene /></div>
@@ -458,65 +493,86 @@ export default function AiAgentsPage() {
           <div className="mx-auto max-w-7xl">
             <div className="reveal-sec">
               <p className="eyebrow">Case study</p>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">An automation workflow that replaced hours of daily manual work.</h2>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">A structured data platform, built end to end on Supabase.</h2>
+              <p className="mt-4 max-w-2xl text-white/60">Spritzometro is an Italian Spritz price index. We built the platform from the database up, including the forms and pages that keep its data structured and easy to search.</p>
             </div>
-           <div className="reveal-sec mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[.02]">
-  <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
-    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-    <span className="ml-3 font-mono text-xs text-white/40">https://spritzometro.com/</span>
-  </div>
-  
-  {/* Image Container */}
-  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
-    <img
-      src="/images/sixservice.jpg" // <-- Yahan apni image ka naam aur extension likho
-      alt="Client project screenshot"
-      className="h-full w-full object-cover"
-    />
-  </div>
-</div>
+
+            <div className="reveal-sec mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[.02]">
+              <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                <span className="ml-3 font-mono text-xs text-white/40">https://spritzometro.com/</span>
+              </div>
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
+                <img
+                  src="/images/sixservice.jpg"
+                  alt="Spritzometro Italian Spritz price index platform built by EnriPeak"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
 
             <div className="reveal-sec mt-8">
-              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Measured results</p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  { v: 12, s: "h", l: "Hours saved weekly" },
-                  { v: 320, s: "+", l: "Tasks automated monthly" },
-                  { v: 68, s: "%", l: "Faster processing time" },
-                  { v: 97, s: "%", l: "Successful completion rate" },
-                ].map((m) => (
-                  <div key={m.l} className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
-                    <p className="font-heading text-4xl font-extrabold tabular-nums text-white" data-metric={m.v} data-suffix={m.s}>0{m.s}</p>
-                    <p className="mt-2 text-sm text-white/55">{m.l}</p>
-                  </div>
-                ))}
+              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Project scope</p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">Supabase</p>
+                  <p className="mt-2 text-sm text-white/55">Database and backend</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">IT / EN</p>
+                  <p className="mt-2 text-sm text-white/55">Bilingual site</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">Leaflet</p>
+                  <p className="mt-2 text-sm text-white/55">Interactive maps</p>
+                </div>
               </div>
-              
             </div>
 
             <div className="reveal-sec mt-12 grid gap-8 md:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The challenge</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The brief</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— Repetitive daily tasks with no automation.</li>
-                  <li>— Handoffs stuck in inboxes.</li>
-                  <li>— No audit trail of what ran and why.</li>
+                  <li>— A platform to collect and present Spritz prices across Italian cities.</li>
+                  <li>— Content that works in both Italian and English.</li>
+                  <li>— Search-friendly pages for cities and articles.</li>
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Our solution</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">What we built</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— Multi-step agents wired to existing tools.</li>
-                  <li>— Human approval on sensitive steps.</li>
-                  <li>— Full run logs for every action.</li>
+                  <li>— A Supabase-backed platform with interactive Leaflet maps, deployed on Vercel.</li>
+                  <li>— A Google Places autocomplete form for structured data entry.</li>
+                  <li>— City pages, blog articles and a bilingual (IT/EN) site.</li>
                 </ul>
               </div>
             </div>
 
             <div className="reveal-sec mt-10">
-              <Link href="https://spritzometro.com/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Live demo <ArrowUpRight size={16} /></Link>
+              <Link href="https://spritzometro.com/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Visit the live website <ArrowUpRight size={16} /></Link>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="relative px-6 py-24">
+          <div className="mx-auto max-w-4xl">
+            <div className="reveal-sec">
+              <p className="eyebrow">FAQs</p>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Questions businesses ask before automating with AI.</h2>
+            </div>
+            <div className="reveal-sec mt-10 space-y-3">
+              {FAQS.map((f) => (
+                <details key={f.q} className="group rounded-2xl border border-white/10 bg-white/[.025] p-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-bold text-white [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-heading text-base font-bold text-white">{f.q}</h3>
+                    <ChevronDown size={18} className="shrink-0 text-brand-cyan group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 text-sm leading-6 text-white/60">{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -527,7 +583,7 @@ export default function AiAgentsPage() {
             <h2 className="mt-4 font-heading text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold leading-[1.05] tracking-tight text-white">
               Take the repetitive work <span className="font-serif font-normal italic text-gradient">off your team.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us which tasks pile up and what tools you use. We’ll map the automation and where a human should approve.</p>
+            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us which tasks pile up and what tools you use. On a free discovery call we’ll map the automation, where a human should approve, and whether it is worth automating at all.</p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
               <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a free discovery call <ArrowUpRight size={18} /></DiscoveryButton>
               <Link href="/services" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">Explore all services <ArrowRight size={16} /></Link>

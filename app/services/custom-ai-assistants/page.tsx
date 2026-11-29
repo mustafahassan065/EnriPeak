@@ -14,17 +14,50 @@ import Footer from "@/components/Footer";
    ============================================================ */
 
 const CHALLENGE = [
-  { t: "Data silos", d: "Customer, order and document data live in separate systems that don’t talk." },
+  { t: "Data silos", d: "Customer, order and document data live in separate systems that don’t talk to each other." },
   { t: "Scattered information", d: "Finding an answer means checking three dashboards and asking a colleague." },
-  { t: "Disconnected systems", d: "Every lookup is manual, even when the information already exists." },
+  { t: "Disconnected systems", d: "Every lookup is manual, even when the information already exists somewhere in your business." },
 ];
 
 const FEATURES = [
-  { icon: Database, t: "Secure integrations", d: "Connected to CRM, ERP, internal documents and databases with proper access controls." },
+  { icon: Database, t: "Secure integrations", d: "Connected to CRM, ERP, internal documents and databases with proper access controls, wherever those systems support integration." },
   { icon: ShieldCheck, t: "Contextual retrieval", d: "The assistant pulls only the information relevant to the question and the user’s role." },
-  { icon: Layers, t: "Approved actions", d: "Can take safe actions (create, update, send) inside approved boundaries." },
+  { icon: Layers, t: "Approved actions", d: "Can take safe actions (create, update, send) inside boundaries you approve." },
   { icon: Sparkles, t: "Custom assistant UX", d: "An interface that fits your team’s workflow, not a generic chat box." },
 ];
+
+const FAQS = [
+  { q: "What is a custom AI assistant?", a: "A custom AI assistant is built around your business: it connects to your own systems and data, understands your terminology and answers questions or helps with tasks using information your team already trusts. Unlike a generic AI tool, it works from your data and follows the access rules you set." },
+  { q: "How does an AI assistant connect to our CRM, ERP and databases?", a: "Usually through the system’s API or another supported connection, using a dedicated account with only the permissions it needs. We often start with read-only access and add actions later. If a system has no API, the options depend on the software, and we tell you honestly what is realistic during discovery." },
+  { q: "Can the assistant take actions, or only answer questions?", a: "Both are possible. Beyond answering questions, an assistant can take approved actions such as creating or updating a record or drafting a message. We define exactly which actions are allowed, and sensitive ones can require a person to approve first." },
+  { q: "How do you control who can see what?", a: "The assistant works with the user’s role, so it only retrieves information that person is allowed to see. We design those rules with you. If the data includes personal information, we also discuss your UK GDPR responsibilities, hosting and the choice of AI provider during discovery. We don’t make blanket guarantees; we agree what your project requires." },
+  { q: "How much does a custom AI assistant cost?", a: "Cost depends on scope. The main factors are how many systems it connects to, the quality and structure of your data, how many roles and permissions are involved, whether it takes actions as well as answering questions, and the interface you need. Ongoing usage costs of the AI model also vary with volume. After a discovery call we can recommend a sensible first version and give you a clear estimate for it." },
+  { q: "How long does it take to build one?", a: "It depends on how many systems are involved and how ready your data is. Connecting one or two well-documented systems takes far less time than integrating several legacy tools. We agree a timeline once the scope is defined, rather than quoting a date before we understand what you need." },
+  { q: "How is this different from a chatbot or an automation?", a: "A chatbot usually answers customer questions from a library of approved content. A custom assistant is connected to your internal systems and respects who is asking. An AI agent or workflow automation completes multi-step tasks in the background. They can work together, and we’ll recommend the simplest option that solves your problem." },
+];
+
+const SERVICE_NAME = "Custom AI Assistants & System Integrations";
+const SERVICE_TYPE = "Custom AI assistant development and system integration";
+const SERVICE_KEYWORDS = "custom AI assistant development UK, AI integration services UK, AI CRM integration, AI ERP integration, enterprise AI assistant, connect AI to business systems, AI assistant for internal data";
+const SERVICE_DESC = "Custom AI assistant development and system integration for UK businesses: assistants connected securely to your CRM, ERP, documents and databases, with access controlled by role.";
+
+const LD = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: SERVICE_NAME,
+    serviceType: SERVICE_TYPE,
+    description: SERVICE_DESC,
+    keywords: SERVICE_KEYWORDS,
+    provider: { "@type": "Organization", name: "EnriPeak", url: "https://www.enripeak.com" },
+    areaServed: { "@type": "Country", name: "United Kingdom" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+]).replace(/</g, "\\u003c");
 
 const TECHNOLOGIES = [
   // Voice & Audio
@@ -305,6 +338,7 @@ export default function CustomAiAssistantsPage() {
     <>
       <Navbar />
       <div ref={root} className="overflow-hidden bg-[#08141A]">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: LD }} />
         <SceneDefs />
         
         <section className="relative px-6 pb-20 pt-32 md:pt-40">
@@ -313,13 +347,13 @@ export default function CustomAiAssistantsPage() {
             <div>
               <p className="eyebrow">AI Solutions · 07</p>
               <h1 className="mt-4 font-heading text-[clamp(2.4rem,5.5vw,4.4rem)] font-extrabold leading-[1.04] tracking-tight text-white">
-                Custom AI assistants &amp; <span className="font-serif font-normal italic text-gradient">system integrations</span> that connect your data.
+                Custom AI assistants &amp; <span className="font-serif font-normal italic text-gradient">system integrations</span> that connect the data you already have.
               </h1>
               <p className="mt-6 max-w-lg text-lg text-white/60">
-                One assistant connected to your CRM, ERP, documents and databases — answering questions from the systems you already trust, with proper access control.
+                EnriPeak builds custom AI assistants for UK businesses, connected securely to the systems you already use, such as your CRM, ERP, documents and databases, so people get answers from trusted data, with access limited by role.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a discovery call <ArrowUpRight size={18} /></DiscoveryButton>
+                <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a Free Discovery Call <ArrowUpRight size={18} /></DiscoveryButton>
                 <Link href="#case-study" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">See the case study <ArrowRight size={16} /></Link>
               </div>
             </div>
@@ -370,6 +404,7 @@ export default function CustomAiAssistantsPage() {
             <div className="reveal-sec">
               <p className="eyebrow">The challenge</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Data silos. Scattered information. Disconnected systems.</h2>
+              <p className="mt-4 max-w-lg text-white/60">Not every business has all three, but these are the usual signs that information has outgrown the way it is stored.</p>
               <div className="mt-8 space-y-5">
                 {CHALLENGE.map((c, i) => (
                   <div key={c.t} className="flex gap-4">
@@ -391,7 +426,7 @@ export default function CustomAiAssistantsPage() {
             <div className="reveal-sec max-w-2xl">
               <p className="eyebrow">Our solution</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">One assistant, connected safely to your systems.</h2>
-              <p className="mt-4 text-white/60">We map your data sources, design secure integrations, and give the assistant clear boundaries so it retrieves only what the user is allowed to see.</p>
+              <p className="mt-4 text-white/60">We map your data sources, design secure integrations, and give the assistant clear boundaries so it retrieves only what the user is allowed to see. Any actions it can take stay inside limits you approve.</p>
             </div>
             <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
               <div className="solution-scene reveal-sec rounded-3xl border border-white/10 bg-white/[.02] p-6"><SolutionScene /></div>
@@ -408,68 +443,91 @@ export default function CustomAiAssistantsPage() {
           </div>
         </section>
 
+        {/* CASE STUDY */}
         <section id="case-study" className="relative px-6 py-24">
           <div className="mx-auto max-w-7xl">
             <div className="reveal-sec">
               <p className="eyebrow">Case study</p>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">An assistant that answers from four systems in one place.</h2>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">An AI product with a custom backend, built and deployed end to end.</h2>
+              <p className="mt-4 max-w-2xl text-white/60">VoiceControl AI is an AI-powered platform. We connected a modern web interface to a Python backend and deployed the whole system live.</p>
             </div>
+
             <div className="reveal-sec mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[.02]">
-  <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
-    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-    <span className="ml-3 font-mono text-xs text-white/40">https://voicecontrol.tech/</span>
-  </div>
-  
-  {/* Image Container */}
-  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
-    <img
-      src="/images/fiveservice.jpg" // <-- Yahan apni image ka naam aur extension likho
-      alt="Client project screenshot"
-      className="h-full w-full object-cover"
-    />
-  </div>
-</div>
-            <div className="reveal-sec mt-8">
-              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Measured results</p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  { v: 68, s: "%", l: "Faster info retrieval" },
-                  { v: 240, s: "+", l: "Manual lookups removed monthly" },
-                  { v: 4, s: "", l: "Systems connected" },
-                  { v: 54, s: "%", l: "Faster task completion" },
-                ].map((m) => (
-                  <div key={m.l} className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
-                    <p className="font-heading text-4xl font-extrabold tabular-nums text-white" data-metric={m.v} data-suffix={m.s}>0{m.s}</p>
-                    <p className="mt-2 text-sm text-white/55">{m.l}</p>
-                  </div>
-                ))}
+              <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                <span className="ml-3 font-mono text-xs text-white/40">https://voicecontrol.tech/</span>
               </div>
-             
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
+                <img
+                  src="/images/fiveservice.jpg"
+                  alt="VoiceControl AI platform with a Next.js interface and FastAPI backend, built by EnriPeak"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div className="reveal-sec mt-8">
+              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Project scope</p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">Next.js</p>
+                  <p className="mt-2 text-sm text-white/55">Web interface</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">FastAPI</p>
+                  <p className="mt-2 text-sm text-white/55">API and backend layer</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">VPS</p>
+                  <p className="mt-2 text-sm text-white/55">Live deployment</p>
+                </div>
+              </div>
             </div>
 
             <div className="reveal-sec mt-12 grid gap-8 md:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The challenge</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The brief</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— Data scattered across four disconnected systems.</li>
-                  <li>— Every answer required manual lookup.</li>
-                  <li>— No role-aware access to information.</li>
+                  <li>— An AI-powered product that needed a reliable web interface.</li>
+                  <li>— A backend to sit behind the AI features.</li>
+                  <li>— A live deployment the client could use.</li>
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Our solution</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">What we built</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— Custom assistant with secure integrations.</li>
-                  <li>— Contextual retrieval with role checks.</li>
-                  <li>— Approved actions the assistant can take safely.</li>
+                  <li>— A Next.js interface connected to a FastAPI backend through an API.</li>
+                  <li>— Server set-up and live deployment on a VPS.</li>
+                  <li>— A foundation the client can keep building on.</li>
                 </ul>
               </div>
             </div>
 
             <div className="reveal-sec mt-10">
-              <Link href="https://voicecontrol.tech/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Live demo <ArrowUpRight size={16} /></Link>
+              <Link href="https://voicecontrol.tech/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Visit the live website <ArrowUpRight size={16} /></Link>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="relative px-6 py-24">
+          <div className="mx-auto max-w-4xl">
+            <div className="reveal-sec">
+              <p className="eyebrow">FAQs</p>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Questions businesses ask before building a custom AI assistant.</h2>
+            </div>
+            <div className="reveal-sec mt-10 space-y-3">
+              {FAQS.map((f) => (
+                <details key={f.q} className="group rounded-2xl border border-white/10 bg-white/[.025] p-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-bold text-white [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-heading text-base font-bold text-white">{f.q}</h3>
+                    <ChevronDown size={18} className="shrink-0 text-brand-cyan group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 text-sm leading-6 text-white/60">{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -480,7 +538,7 @@ export default function CustomAiAssistantsPage() {
             <h2 className="mt-4 font-heading text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold leading-[1.05] tracking-tight text-white">
               Connect your systems into <span className="font-serif font-normal italic text-gradient">one assistant.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us which systems you use and what people keep looking up manually. We’ll map the integrations and access boundaries.</p>
+            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us which systems you use and what people keep looking up manually. On a free discovery call we’ll map the integrations, the access boundaries and what is realistic for a first version.</p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
              <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a free discovery call <ArrowUpRight size={18} /></DiscoveryButton>
               <Link href="/services" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">Explore all services <ArrowRight size={16} /></Link>

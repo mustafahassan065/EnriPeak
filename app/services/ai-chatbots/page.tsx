@@ -14,16 +14,49 @@ import DiscoveryButton from "@/components/DiscoveryButton";
 
 const CHALLENGE = [
   { t: "Slow responses", d: "Customers wait hours or days for answers to the same handful of questions." },
-  { t: "Repetitive support queries", d: "Your team answers the same things instead of solving the hard ones." },
+  { t: "Repetitive support queries", d: "Your team answers the same things again and again instead of solving the hard ones." },
   { t: "Limited availability", d: "Support stops outside office hours, exactly when some customers need it." },
 ];
 
 const FEATURES = [
   { icon: MessageCircle, t: "Context-aware chatbot", d: "Remembers the conversation and answers based on what was just asked." },
   { icon: BookOpen, t: "Knowledge retrieval", d: "Pulls answers from your approved content instead of improvising." },
-  { icon: Headset, t: "Human handoff", d: "When the bot is unsure or the query is sensitive, it hands to a person with the context attached." },
-  { icon: BarChart3, t: "Conversation analytics", d: "See what people ask, where the bot fails and what to improve next." },
+  { icon: Headset, t: "Human handoff", d: "When the bot is unsure or the query is sensitive, it passes to a person with the conversation attached." },
+  { icon: BarChart3, t: "Conversation analytics", d: "See what people ask, where the bot falls short and what to improve next." },
 ];
+
+const FAQS = [
+  { q: "What is an AI chatbot, and how is it different from a basic chatbot?", a: "A basic chatbot follows scripted menus and keywords. An AI chatbot uses a language model to understand free-text questions and reply conversationally. For business use, we ground it in your approved content so its answers come from your information rather than being improvised." },
+  { q: "Can the chatbot answer from our own documents and website content?", a: "Yes. We connect it to the content you approve, such as help pages, policies and product information, so it answers from those sources. Quality depends on the quality and coverage of that content, and we test where it falls short before launch." },
+  { q: "What happens when the chatbot doesn’t know the answer?", a: "It should say so rather than guess, and offer to pass the conversation to a person with the context attached. We agree those boundaries with you: which topics the chatbot handles and which it escalates." },
+  { q: "Where can the chatbot be used?", a: "Most commonly on your website. Other channels may be possible depending on the platform and what it supports, and we confirm this with you during discovery." },
+  { q: "How much does an AI chatbot cost?", a: "Cost depends on scope. The main factors are the amount and condition of your content, the channels you want to cover, integrations with tools such as a helpdesk or CRM, the human handoff set-up, analytics, languages, and ongoing monitoring. Usage costs of the AI model also vary with volume. After a discovery call we can recommend a sensible first version and give you a clear estimate for it." },
+  { q: "How long does it take to build an AI chatbot?", a: "It depends on how ready your content is, how many channels and integrations are involved, and how much testing is needed. We agree a timeline once the scope is defined, rather than quoting a date before we understand what you need." },
+  { q: "How do you handle accuracy and customer data?", a: "No chatbot is perfect, so we test it against real questions, set clear limits and monitor conversations after launch. If conversations involve personal data, we discuss your UK GDPR responsibilities, data handling and the choice of AI provider with you during discovery. We don’t make blanket guarantees; we agree what your project requires." },
+];
+
+const SERVICE_NAME = "AI Chatbots & Conversational Assistants";
+const SERVICE_TYPE = "AI chatbot development";
+const SERVICE_KEYWORDS = "AI chatbot development UK, custom AI chatbot for business, conversational AI UK, AI customer support chatbot, knowledge base chatbot, AI chatbot agency UK";
+const SERVICE_DESC = "AI chatbot development for UK businesses: context-aware assistants that answer from your approved content, resolve repetitive queries and hand over to a person when needed.";
+
+const LD = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: SERVICE_NAME,
+    serviceType: SERVICE_TYPE,
+    description: SERVICE_DESC,
+    keywords: SERVICE_KEYWORDS,
+    provider: { "@type": "Organization", name: "EnriPeak", url: "https://www.enripeak.com" },
+    areaServed: { "@type": "Country", name: "United Kingdom" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+]).replace(/</g, "\\u003c");
 
 const TECHNOLOGIES = [
   // LLM APIs
@@ -314,6 +347,7 @@ export default function AiChatbotsPage() {
     <>
       <Navbar />
       <div ref={root} className="overflow-hidden bg-[#08141A]">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: LD }} />
         <SceneDefs />
         
         <section className="relative px-6 pb-20 pt-32 md:pt-40">
@@ -325,10 +359,10 @@ export default function AiChatbotsPage() {
                 AI chatbots &amp; <span className="font-serif font-normal italic text-gradient">conversational assistants</span> that actually resolve questions.
               </h1>
               <p className="mt-6 max-w-lg text-lg text-white/60">
-                A context-aware assistant that answers from your approved knowledge, resolves the repetitive queries, and hands off cleanly to a person when it should.
+                EnriPeak builds AI chatbots for UK businesses: a context-aware assistant that answers from your approved knowledge, resolves the repetitive queries and hands over cleanly to a person when it should.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a discovery call <ArrowUpRight size={18} /></DiscoveryButton>
+                <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a Free Discovery Call <ArrowUpRight size={18} /></DiscoveryButton>
                 <Link href="#case-study" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">See the case study <ArrowRight size={16} /></Link>
               </div>
             </div>
@@ -379,6 +413,7 @@ export default function AiChatbotsPage() {
             <div className="reveal-sec">
               <p className="eyebrow">The challenge</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Slow responses. Repetitive queries. Limited availability.</h2>
+              <p className="mt-4 max-w-lg text-white/60">Not every business sees all three, but these are the usual reasons teams start looking at a chatbot.</p>
               <div className="mt-8 space-y-5">
                 {CHALLENGE.map((c, i) => (
                   <div key={c.t} className="flex gap-4">
@@ -400,7 +435,7 @@ export default function AiChatbotsPage() {
             <div className="reveal-sec max-w-2xl">
               <p className="eyebrow">Our solution</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Context-aware answers, with a clean handoff when it matters.</h2>
-              <p className="mt-4 text-white/60">We design the assistant around your real support content, test where it fails, and wire in a human handoff so nothing gets lost.</p>
+              <p className="mt-4 text-white/60">We design the assistant around your real support content, test where it fails, and wire in a human handoff so nothing gets lost. It answers from approved sources and is clear about what it can’t help with.</p>
             </div>
             <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
               <div className="solution-scene reveal-sec rounded-3xl border border-white/10 bg-white/[.02] p-6"><SolutionScene /></div>
@@ -417,69 +452,91 @@ export default function AiChatbotsPage() {
           </div>
         </section>
 
+        {/* CASE STUDY */}
         <section id="case-study" className="relative px-6 py-24">
           <div className="mx-auto max-w-7xl">
             <div className="reveal-sec">
               <p className="eyebrow">Case study</p>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">A support assistant that resolves the repetitive queries and hands off the rest.</h2>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">An AI voice-coaching platform, built end to end.</h2>
+              <p className="mt-4 max-w-2xl text-white/60">VoiceControl AI is an AI-powered voice coaching platform. We built the web application and the backend behind it, and deployed it live.</p>
             </div>
-           <div className="reveal-sec mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[.02]">
-  <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
-    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-    <span className="ml-3 font-mono text-xs text-white/40">https://voicecontrol.tech/</span>
-  </div>
-  
-  {/* Image Container */}
-  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
-    <img
-      src="/images/fiveservice.jpg" // <-- Yahan apni image ka naam aur extension likho
-      alt="Client project screenshot"
-      className="h-full w-full object-cover"
-    />
-  </div>
-</div>
+
+            <div className="reveal-sec mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[.02]">
+              <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                <span className="ml-3 font-mono text-xs text-white/40">https://voicecontrol.tech/</span>
+              </div>
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
+                <img
+                  src="/images/fiveservice.jpg"
+                  alt="VoiceControl AI voice coaching platform built by EnriPeak"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
 
             <div className="reveal-sec mt-8">
-              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Measured results</p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  { v: 78, s: "%", l: "Faster first response" },
-                  { v: 64, s: "%", l: "Queries resolved by bot" },
-                  { v: 42, s: "%", l: "Lower support workload" },
-                  { v: 4.6, s: "/5", l: "Customer satisfaction" },
-                ].map((m) => (
-                  <div key={m.l} className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
-                    <p className="font-heading text-4xl font-extrabold tabular-nums text-white" data-metric={m.v} data-suffix={m.s}>0{m.s}</p>
-                    <p className="mt-2 text-sm text-white/55">{m.l}</p>
-                  </div>
-                ))}
+              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Project scope</p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">Next.js</p>
+                  <p className="mt-2 text-sm text-white/55">Web frontend</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">FastAPI</p>
+                  <p className="mt-2 text-sm text-white/55">Python backend</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">AI</p>
+                  <p className="mt-2 text-sm text-white/55">Voice coaching product</p>
+                </div>
               </div>
-              
             </div>
 
             <div className="reveal-sec mt-12 grid gap-8 md:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The challenge</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The brief</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— Same questions answered again and again.</li>
-                  <li>— Long response times at peak hours.</li>
-                  <li>— No support outside office hours.</li>
+                  <li>— An AI-powered product for voice coaching.</li>
+                  <li>— A modern web interface users can work with directly.</li>
+                  <li>— A dependable backend behind the AI features.</li>
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Our solution</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">What we built</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— Context-aware bot on approved knowledge.</li>
-                  <li>— Fast answers with clear limitations.</li>
-                  <li>— Human handoff with conversation context attached.</li>
+                  <li>— A Next.js web application for users.</li>
+                  <li>— A FastAPI (Python) backend behind the product.</li>
+                  <li>— Live deployment on a VPS.</li>
                 </ul>
               </div>
             </div>
 
             <div className="reveal-sec mt-10">
-              <Link href="https://voicecontrol.tech/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Live demo <ArrowUpRight size={16} /></Link>
+              <Link href="https://voicecontrol.tech/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Visit the live website <ArrowUpRight size={16} /></Link>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="relative px-6 py-24">
+          <div className="mx-auto max-w-4xl">
+            <div className="reveal-sec">
+              <p className="eyebrow">FAQs</p>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Questions businesses ask before building an AI chatbot.</h2>
+            </div>
+            <div className="reveal-sec mt-10 space-y-3">
+              {FAQS.map((f) => (
+                <details key={f.q} className="group rounded-2xl border border-white/10 bg-white/[.025] p-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-bold text-white [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-heading text-base font-bold text-white">{f.q}</h3>
+                    <ChevronDown size={18} className="shrink-0 text-brand-cyan group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 text-sm leading-6 text-white/60">{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -490,7 +547,7 @@ export default function AiChatbotsPage() {
             <h2 className="mt-4 font-heading text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold leading-[1.05] tracking-tight text-white">
               Answer faster. <span className="font-serif font-normal italic text-gradient">Hand off smarter.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us the questions that keep repeating and where your support slows down. We’ll map the assistant and its boundaries.</p>
+            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us the questions that keep repeating and where your support slows down. On a free discovery call we’ll map the assistant, its boundaries and the handoff to your team.</p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
               <DiscoveryButton  className="btn-amber inline-flex items-center gap-2">Book a free discovery call <ArrowUpRight size={18} /></DiscoveryButton>
               <Link href="/services" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">Explore all services <ArrowRight size={16} /></Link>

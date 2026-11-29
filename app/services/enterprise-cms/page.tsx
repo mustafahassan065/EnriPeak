@@ -3,7 +3,7 @@
 import { useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { useGSAP } from "@gsap/react";
-import { ArrowUpRight, ArrowRight, FileText, CheckCircle2, Globe2, Lock } from "lucide-react";
+import { ArrowUpRight, ArrowRight, FileText, CheckCircle2, Globe2, Lock, ChevronDown } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import DiscoveryButton from "@/components/DiscoveryButton";
 import Navbar from "@/components/Navbar";
@@ -13,18 +13,53 @@ import Footer from "@/components/Footer";
    SERVICE 03 — ENTERPRISE CMS & PORTAL DEVELOPMENT
    ============================================================ */
 
+const SERVICE_NAME = "Enterprise CMS & Portal Development";
+const SERVICE_TYPE = "Custom CMS and portal development";
+const SERVICE_KEYWORDS = "enterprise CMS development UK, custom CMS development, multi-site content management, portal development UK, client portal development, content approval workflow software";
+const SERVICE_DESC = "Custom CMS and portal development for UK teams: structured content, approval workflows and role-based access across every website and portal you run.";
+
 const CHALLENGE = [
-  { t: "Scattered content", d: "Content lives across drives, inboxes and old sites. Nobody knows which version is current." },
-  { t: "Complicated approvals", d: "Publishing requires chasing sign-off across email threads and spreadsheets." },
-  { t: "Limited access control", d: "Everyone has the same permissions, or nobody can update anything." },
+  { t: "Scattered content", d: "Content lives across drives, inboxes and legacy sites. Nobody is sure which version is current, so teams publish from memory or copy and paste." },
+  { t: "Complicated approvals", d: "Publishing means chasing sign-off across email threads and spreadsheets, with no clear record of who approved what, and when." },
+  { t: "Limited access control", d: "Either everyone has the same permissions, or only one person can make changes — and that person becomes the bottleneck." },
 ];
 
 const FEATURES = [
-  { icon: FileText, t: "Central content model", d: "Structured content types that stay consistent across every site and portal." },
-  { icon: CheckCircle2, t: "Publishing workflows", d: "Draft → review → approve → publish, with clear stages and notifications." },
-  { icon: Lock, t: "Role permissions", d: "Granular access so every team edits only what it owns." },
-  { icon: Globe2, t: "Multi-site publishing", d: "One content source, published to many websites and portals." },
+  { icon: FileText, t: "Central content model", d: "Structured content types that stay consistent across every site and portal, so teams reuse content instead of recreating it." },
+  { icon: CheckCircle2, t: "Publishing workflows", d: "Draft → review → approve → publish, with clear stages, status visibility and notifications." },
+  { icon: Lock, t: "Role permissions", d: "Granular access so every team, region or partner edits only what it owns." },
+  { icon: Globe2, t: "Multi-site publishing", d: "One content source, published to as many websites and portals as you need." },
 ];
+
+const FAQS = [
+  { q: "What is an enterprise CMS?", a: "A content management system (CMS) lets your team create, edit and publish content without a developer. An enterprise CMS goes further: it supports structured content, multiple users with different permissions, approval workflows and, where needed, publishing to several websites or portals from one source." },
+  { q: "Do I need a custom CMS, or can I use WordPress?", a: "For a single website with a small team and simple approvals, a standard platform such as WordPress is often the right choice. A custom CMS tends to make sense when several sites share content, approvals follow defined stages, or different teams need different permissions. We’ll recommend the simpler option if it fits." },
+  { q: "What is a portal, and how is it different from a website?", a: "A website is generally public. A portal is a secure, logged-in area where specific people — customers, staff or partners — see information relevant to them, such as documents, records or progress updates. Portals often sit alongside a public website and draw on the same content and data." },
+  { q: "How much does CMS or portal development cost?", a: "Cost depends on scope. The main factors are the number of content types and workflows, how many user roles you need, how many sites or portals are involved, the volume of content to migrate, required integrations and design complexity. After a discovery call we can recommend a sensible first release and give you a clear estimate for it." },
+  { q: "How long does it take to build a CMS or portal?", a: "It depends on scope. A single-site CMS with a simple approval flow takes far less time than a multi-site platform with several portals and a large content migration. We build in stages and agree a timeline once the scope is defined, rather than quoting a date before we understand what you need." },
+  { q: "Can you migrate our existing content?", a: "Usually, yes. We assess how your content is structured today, plan how it maps to the new content model and test the migration before launch. The effort depends on the volume of content and how consistent it is." },
+  { q: "How do you handle access control and personal data?", a: "Roles and permissions are designed in from the start, so each team or partner can only see and edit what it should. If your portal handles personal data, we discuss your UK GDPR responsibilities, hosting and data-handling needs with you during discovery. We don’t make blanket guarantees; we agree what your project requires." },
+];
+
+
+const LD = JSON.stringify([
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: SERVICE_NAME,
+    serviceType: SERVICE_TYPE,
+    description: SERVICE_DESC,
+    keywords: SERVICE_KEYWORDS,
+    provider: { "@type": "Organization", name: "EnriPeak", url: "https://www.enripeak.com" },
+    areaServed: { "@type": "Country", name: "United Kingdom" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+]).replace(/</g, "\\u003c");
+
 
 const TECHNOLOGIES = [
   { name: "HTML5", icon: "html5", color: "E34F26" },
@@ -376,6 +411,7 @@ export default function EnterpriseCmsPage() {
     <>
       <Navbar />
       <div ref={root} className="overflow-hidden">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: LD }} />
         <SceneDefs />
         
         {/* HERO */}
@@ -385,13 +421,13 @@ export default function EnterpriseCmsPage() {
             <div>
               <p className="eyebrow">Web Development · 03</p>
               <h1 className="mt-4 font-heading text-[clamp(2.4rem,5.5vw,4.4rem)] font-extrabold leading-[1.04] tracking-tight">
-                Enterprise CMS &amp; <span className="font-serif font-normal italic text-gradient">portal development</span> for content that can’t go wrong.
+                Enterprise CMS &amp; <span className="font-serif font-normal italic text-gradient">portal development</span> for UK teams whose content can’t go wrong.
               </h1>
               <p className="mt-6 max-w-lg text-lg text-white/60">
-                One structured content model, clear approval workflows and role-based access — published consistently across every website and portal you run.
+                EnriPeak builds custom content management systems and portals around one structured content model, clear approval workflows and role-based access — so every website and portal you run publishes consistently.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
-                <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a discovery call <ArrowUpRight size={18} /></DiscoveryButton>
+                <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a Free Discovery Call <ArrowUpRight size={18} /></DiscoveryButton>
                 <Link href="#case-study" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">See the case study <ArrowRight size={16} /></Link>
               </div>
             </div>
@@ -448,6 +484,7 @@ export default function EnterpriseCmsPage() {
             <div className="reveal-sec">
               <p className="eyebrow">The challenge</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl">Scattered content and approval chaos.</h2>
+              <p className="mt-4 max-w-lg text-white/60">Not every organisation faces all three, but together they are the usual signs that a basic website editor has been outgrown.</p>
               <div className="mt-8 space-y-5">
                 {CHALLENGE.map((c, i) => (
                   <div key={c.t} className="flex gap-4">
@@ -470,7 +507,7 @@ export default function EnterpriseCmsPage() {
             <div className="reveal-sec max-w-2xl">
               <p className="eyebrow">Our solution</p>
               <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl">One content source, governed publishing.</h2>
-              <p className="mt-4 text-white/60">We design a structured content model and the workflows around it, so every team publishes with confidence and every channel stays consistent.</p>
+              <p className="mt-4 text-white/60">We design a structured content model and the workflows around it, so every team publishes with confidence, every approval is visible and every channel stays consistent.</p>
             </div>
             <div className="mt-12 grid gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
               <div className="solution-scene reveal-sec rounded-3xl border border-white/10 bg-white/[.02] p-6"><SolutionScene /></div>
@@ -492,65 +529,86 @@ export default function EnterpriseCmsPage() {
           <div className="mx-auto max-w-7xl">
             <div className="reveal-sec">
               <p className="eyebrow">Case study</p>
-              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl">A CMS that publishes to three websites and one partner portal.</h2>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">A home-healthcare platform with three role-based portals.</h2>
+              <p className="mt-4 max-w-2xl text-white/60">Aethla Care brings administrators, employees and families onto one platform, with each group working in a portal designed for them.</p>
             </div>
-           <div className="reveal-sec mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[.02]">
-  <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
-    <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
-    <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-    <span className="ml-3 font-mono text-xs text-white/40">https://aethlacare.com/</span>
-  </div>
-  
-  {/* Image Container */}
-  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
-    <img
-      src="/images/secondservice.jpg" // <-- Yahan apni image ka naam aur extension likho
-      alt="Client project screenshot"
-      className="h-full w-full object-cover"
-    />
-  </div>
-</div>
+
+            <div className="reveal-sec mt-10 overflow-hidden rounded-3xl border border-white/10 bg-white/[.02]">
+              <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-amber" />
+                <span className="h-2.5 w-2.5 rounded-full bg-brand-cyan" />
+                <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
+                <span className="ml-3 font-mono text-xs text-white/40">https://aethlacare.com/</span>
+              </div>
+              <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B1B20]">
+                <img
+                  src="/images/secondservice.jpg"
+                  alt="Aethla Care home healthcare platform website, a multi-portal system built by EnriPeak"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </div>
 
             <div className="reveal-sec mt-8">
-              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Measured results</p>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {[
-                  { v: 58, s: "%", l: "Faster publishing" },
-                  { v: 3, s: "x", l: "Faster approval cycles" },
-                  { v: 74, s: "%", l: "Fewer content errors" },
-                  { v: 92, s: "%", l: "Team adoption on day one" },
-                ].map((m) => (
-                  <div key={m.l} className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
-                    <p className="font-heading text-4xl font-extrabold tabular-nums text-white" data-metric={m.v} data-suffix={m.s}>0{m.s}</p>
-                    <p className="mt-2 text-sm text-white/55">{m.l}</p>
-                  </div>
-                ))}
+              <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Project scope</p>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">Admin</p>
+                  <p className="mt-2 text-sm text-white/55">Portal for administrators</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">Employee</p>
+                  <p className="mt-2 text-sm text-white/55">Portal for employees</p>
+                </div>
+                <div className="rounded-2xl border border-white/10 bg-white/[.025] p-6">
+                  <p className="font-heading text-4xl font-extrabold text-white">Family</p>
+                  <p className="mt-2 text-sm text-white/55">Portal for families and patients</p>
+                </div>
               </div>
-              
             </div>
 
             <div className="reveal-sec mt-12 grid gap-8 md:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The challenge</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-amber">The brief</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— Content spread across drives and old sites.</li>
-                  <li>— Approvals via email, no clear status.</li>
-                  <li>— No granular access control per team.</li>
+                  <li>— Three user groups needed different views of the same platform.</li>
+                  <li>— Sign-in needed to be secure, with a reliable way to recover passwords.</li>
+                  <li>— Users needed to be kept informed through timely notifications.</li>
                 </ul>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">Our solution</p>
+                <p className="text-xs font-semibold uppercase tracking-[.22em] text-brand-cyan">What we built</p>
                 <ul className="mt-4 space-y-3 text-sm leading-6 text-white/55">
-                  <li>— Structured content model with reusable types.</li>
-                  <li>— Staged approval workflow with notifications.</li>
-                  <li>— Role-based permissions and multi-site publishing.</li>
+                  <li>— Separate Admin, Employee and Family/Patient portals on one platform.</li>
+                  <li>— Role-based access, a password-reset flow and email delivery.</li>
+                  <li>— A notifications system, built with Next.js, NestJS and MongoDB.</li>
                 </ul>
               </div>
             </div>
 
             <div className="reveal-sec mt-10">
-              <Link href="https://aethlacare.com/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Live demo <ArrowUpRight size={16} /></Link>
+              <Link href="https://aethlacare.com/" className="inline-flex items-center gap-2 rounded-xl border border-brand-cyan/40 bg-brand-cyan/[.08] px-6 py-3 text-sm font-semibold text-brand-cyan transition-colors hover:bg-brand-cyan/[.14] hover:text-white">Visit the live website <ArrowUpRight size={16} /></Link>
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="relative px-6 py-24">
+          <div className="mx-auto max-w-4xl">
+            <div className="reveal-sec">
+              <p className="eyebrow">FAQs</p>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold md:text-4xl text-white">Questions teams ask before commissioning a CMS or portal.</h2>
+            </div>
+            <div className="reveal-sec mt-10 space-y-3">
+              {FAQS.map((f) => (
+                <details key={f.q} className="group rounded-2xl border border-white/10 bg-white/[.025] p-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-bold text-white [&::-webkit-details-marker]:hidden">
+                    <h3 className="font-heading text-base font-bold text-white">{f.q}</h3>
+                    <ChevronDown size={18} className="shrink-0 text-brand-cyan group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 text-sm leading-6 text-white/60">{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -562,7 +620,7 @@ export default function EnterpriseCmsPage() {
             <h2 className="mt-4 font-heading text-[clamp(2.2rem,5vw,3.8rem)] font-extrabold leading-[1.05] tracking-tight">
               Give your content <span className="font-serif font-normal italic text-gradient">one trusted home.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us how many sites and teams you manage. We’ll map the content model and publishing workflow.</p>
+            <p className="mx-auto mt-5 max-w-xl text-white/60">Tell us how many sites and teams you manage. On a free discovery call we’ll map the content model and publishing workflow, and recommend the most sensible first build.</p>
             <div className="mt-9 flex flex-wrap justify-center gap-4">
            <DiscoveryButton className="btn-amber inline-flex items-center gap-2">Book a free discovery call <ArrowUpRight size={18} /></DiscoveryButton>
               <Link href="/services" className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-brand-cyan/40 hover:text-white">Explore all services <ArrowRight size={16} /></Link>
