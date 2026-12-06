@@ -5,8 +5,8 @@ import { ArrowUpRight, ArrowRight, ChevronDown } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import DiscoveryButton from "@/components/DiscoveryButton";
-import CoverImage from "@//components/insights/CoverImage";
-import { ArticleCard, BlockRenderer, RichText } from "@//components/insights/parts";
+import CoverImage from "@/components/insights/CoverImage";
+import { ArticleCard, BlockRenderer, RichText } from "@/components/insights/parts";
 import {
   SITE_URL,
   formatDate,
@@ -22,8 +22,6 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return getAllInsights().map((a) => ({ slug: a.slug }));
 }
-
-export const dynamicParams = false;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
