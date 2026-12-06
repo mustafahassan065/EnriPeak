@@ -61,7 +61,7 @@ export const INSIGHTS: Insight[] = [
     category: "Custom Software",
     date: "2026-12-06",
     cover: {
-      src: "/images/insights/custom-software-vs-saas.jpg",
+      src: "/images/custom-software-vs-saas.png",
       alt: "Business owner comparing a standard software subscription with a custom-built web application on a laptop",
     },
     keywords: ["custom software vs off the shelf", "custom software development UK", "build vs buy software", "bespoke software for business"],
@@ -247,7 +247,7 @@ export const INSIGHTS: Insight[] = [
     category: "AI Automation",
     date: "2026-12-05",
     cover: {
-      src: "/images/insights/ai-workflow-automation.jpg",
+      src: "/images/ai-workflow-automation.png",
       alt: "Operations team reviewing an automated business workflow with approval steps on a dashboard",
     },
     keywords: ["AI workflow automation UK", "business process automation UK", "AI automation for SMEs", "reduce repetitive work"],
@@ -394,7 +394,7 @@ export const INSIGHTS: Insight[] = [
     category: "AI Assistants",
     date: "2026-12-04",
     cover: {
-      src: "/images/insights/ai-chatbots-vs-ai-agents.jpg",
+      src: "/images/ai-chatbots-vs-ai-agents.png",
       alt: "Illustration contrasting a customer chat window with an automated multi-step task workflow",
     },
     keywords: ["AI chatbots vs AI agents", "AI chatbot for business UK", "what is an AI agent", "chatbot or AI agent"],
@@ -547,7 +547,7 @@ export const INSIGHTS: Insight[] = [
     category: "Web Portals",
     date: "2026-12-03",
     cover: {
-      src: "/images/insights/custom-web-portal.jpg",
+      src: "/images/custom-web-portal.png",
       alt: "Secure customer portal dashboard showing orders, documents and account information on a desktop screen",
     },
     keywords: ["custom web portal development", "customer portal for business UK", "employee portal", "supplier portal"],
