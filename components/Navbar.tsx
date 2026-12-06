@@ -122,6 +122,7 @@ export default function Navbar() {
           </div>
 
           <Link href="/projects" className={linkCls}>Case Studies</Link>
+          <Link href="/insights" className={linkCls}>Insights</Link>
           <Link href="/contact" className={linkCls}>Contact</Link>
         </nav>
 
@@ -384,6 +385,7 @@ export default function Navbar() {
           </div>
 
           <Link href="/#work" onClick={() => setMobile(false)} className="border-b border-white/10 py-4 text-xl font-bold">Peak Stories</Link>
+          <Link href="/insights" onClick={() => setMobile(false)} className="border-b border-white/10 py-4 text-xl font-bold">Insights</Link>
           <Link href="/contact" onClick={() => setMobile(false)} className="border-b border-white/10 py-4 text-xl font-bold">Contact</Link>
         </nav>
 
